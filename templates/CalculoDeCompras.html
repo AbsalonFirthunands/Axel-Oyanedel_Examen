@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Calculo de compras</title>
+    <link   rel="stylesheet" type="text/css" href="/static/css/estilosCalculoDeCompras.css">
+</head>
+<body>
+<div class="container">
+    <h1>Calculo de compras</h1>
+    <form action="/CalculoDeCompras" method="POST">
+        <label for="nombre">Ingresa tu nombre:</label>
+        <input type="text" id="nombre" name="nombre" required>
+        <br>
+        <label for="edad">Ingresa tu edad:</label>
+        <input type="number" min="0" max="100" step="any" id="edad" name="edad" required>
+        <br>
+        <label for="tarros">Ingresa la cantidad de tarros de pintura a comprar :</label>
+        <input type="number" min="1" step="any" id="tarros" name="tarros" required>
+        <br>
+        <button type="submit">Calcular</button>
+    </form>
+{% if nombrecliente %}
+<div>
+    <p> Nombre del cliente: <strong>{{nombrecliente}}</strong> </p>
+    <p> Total sin descuento: <strong>${{valorsindescuento}}</strong> </p>
+    <p> El descuento es: <strong>${{descuentoefectivo}}</strong> </p>
+    <p> El total a pagar es de: <strong>${{costototal}}</strong> </p>
+</div>
+    {% endif %}
+    </div>
+</body>
+</html>
